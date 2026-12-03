@@ -1,4 +1,4 @@
 {
-  "version": "2026.12.1-6ab9134",
+  "version": "2026.12.3",
   "note": "push 時に GitHub Actions が日付で自動生成"
 }
