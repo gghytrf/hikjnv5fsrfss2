@@ -696,7 +696,12 @@
 .tk-row[data-k=z] .tk-it{justify-content:center}
 .tk-row[data-k=z] .tk-it.hide{justify-content:flex-start}
 .q4-quit.arm,.q4-link.arm{background:var(--cinnabar);color:#fff;border-color:var(--cinnabar)}
-.tk-num{font-family:'Shippori Mincho',serif;font-weight:800;color:var(--gold);margin-right:1px}
+.tk-num{font-family:'Shippori Mincho',serif;font-weight:800;color:#fff;margin-right:1px}
+
+.tk-range{display:flex;align-items:center;gap:10px}
+.tk-range input{width:92px;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;text-align:center}
+.tk-range span{font-weight:700;color:var(--indigo)}
+.tk-rangeinfo{font-size:calc(11.5px*var(--fs));color:var(--indigo);margin:8px 2px 2px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -6447,19 +6452,32 @@ const TK_DATA=[
   });
 
   /* ---------- ランダム出題 ---------- */
-  const cfg={groups:new Set(GROUPS),n:10,style:'a',weakOnly:false}; // 範囲=常に全部／形式=検査名→内容のみ
+  const cfg={groups:new Set(GROUPS),sel:'part',from:1,to:D.length,n:10,style:'a',weakOnly:false}; // sel: 'part'=部位で選択 / 'num'=番号で選択
   let Q=null;
-  function pool(){ return D.filter(t=>cfg.groups.has(t.g)&&(!cfg.weakOnly||weak.has(t.n))); }
+  function pool(){ return D.filter(t=>(cfg.sel==='num'?(t.no>=cfg.from&&t.no<=cfg.to):cfg.groups.has(t.g))&&(!cfg.weakOnly||weak.has(t.n))); }
+  function rangeInfo(){ const a=D[cfg.from-1],b=D[cfg.to-1]; return (a&&b)?(a.no+'　'+a.n+'　〜　'+b.no+'　'+b.n):''; }
+  function clampNum(v,def){ v=parseInt(v,10); if(isNaN(v)) v=def; return Math.min(D.length,Math.max(1,v)); }
   function renderSetup(){
     Q=null;
     const p=pool().length;
     let h='<p class="hint">検査名から<b>手順・陽性所見・疾患・図</b>を思い出す出題です。各項目は<b>タップ</b>で答えを表示し、<b>「覚えた／もう一度」</b>で自己採点します</p>';
-    h+='<div class="tk-lbl">出題範囲（複数選択可）</div><div class="q4-catgrid">';
-    GROUPS.forEach(g=>{
-      const n=D.filter(t=>t.g===g).length;
-      h+='<button class="q4-cat'+(cfg.groups.has(g)?' on':'')+'" data-g="'+g+'"><b>'+GL[g]+'</b><span class="st">'+n+'種</span></button>';
-    });
-    h+='</div><div class="q4-tools"><button class="q4-link" data-act="all">すべて選択</button><button class="q4-link" data-act="none">すべて解除</button></div>';
+    h+='<div class="tk-lbl">出題範囲の選び方</div><div class="q4-nrow">'+
+      [['part','部位で選ぶ'],['num','番号で選ぶ']].map(x=>'<button data-sel="'+x[0]+'"'+(cfg.sel===x[0]?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div>';
+    if(cfg.sel==='num'){
+      h+='<div class="tk-lbl">番号の範囲（1〜'+D.length+'）</div><div class="tk-range">'+
+        '<input type="number" inputmode="numeric" min="1" max="'+D.length+'" id="tkFrom" value="'+cfg.from+'" aria-label="開始番号">'+
+        '<span>〜</span>'+
+        '<input type="number" inputmode="numeric" min="1" max="'+D.length+'" id="tkTo" value="'+cfg.to+'" aria-label="終了番号"></div>'+
+        '<div class="tk-rangeinfo" id="tkRangeInfo">'+esc(rangeInfo())+'</div>'+
+        '<div class="q4-tools"><button class="q4-link" data-act="resetrange">1〜'+D.length+'にリセット</button></div>';
+    }else{
+      h+='<div class="tk-lbl">出題範囲（複数選択可）</div><div class="q4-catgrid">';
+      GROUPS.forEach(g=>{
+        const n=D.filter(t=>t.g===g).length;
+        h+='<button class="q4-cat'+(cfg.groups.has(g)?' on':'')+'" data-g="'+g+'"><b>'+GL[g]+'</b><span class="st">'+n+'種</span></button>';
+      });
+      h+='</div><div class="q4-tools"><button class="q4-link" data-act="all">すべて選択</button><button class="q4-link" data-act="none">すべて解除</button></div>';
+    }
     h+='<div class="tk-lbl">出題数</div><div class="q4-nrow">'+
       [[10,'10問'],[20,'20問'],[0,'全部']].map(x=>'<button data-n="'+x[0]+'"'+(cfg.n===x[0]?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div>';
     h+='<div class="q4-nrow"><button data-act="weak"'+(cfg.weakOnly?' class="on"':'')+'>苦手だけ出題（'+weak.size+'件）</button></div>';
@@ -6512,10 +6530,23 @@ const TK_DATA=[
     $('tkQBody').innerHTML=h;
     window.scrollTo(0,0);
   }
+  function syncRange(commit){
+    const f=$('tkFrom'), t=$('tkTo'); if(!f||!t) return;
+    let a=clampNum(f.value,1), b=clampNum(t.value,D.length);
+    if(a>b){ const x=a; a=b; b=x; }
+    cfg.from=a; cfg.to=b;
+    if(commit){ f.value=a; t.value=b; }
+    const p=pool().length, st=$('tkStart');
+    if(st){ st.disabled=!p; st.textContent='出題スタート（対象 '+p+' 種）'; }
+    if($('tkRangeInfo')) $('tkRangeInfo').textContent=rangeInfo();
+  }
+  $('tkQBody').addEventListener('input',e=>{ if(e.target.id==='tkFrom'||e.target.id==='tkTo') syncRange(false); });
+  $('tkQBody').addEventListener('change',e=>{ if(e.target.id==='tkFrom'||e.target.id==='tkTo') syncRange(true); });
   $('tkQBody').addEventListener('click',e=>{
     const t=e.target;
     let b;
     if((b=t.closest('.q4-cat'))){ const g=b.dataset.g; cfg.groups.has(g)?cfg.groups.delete(g):cfg.groups.add(g); renderSetup(); return; }
+    if((b=t.closest('[data-sel]'))){ cfg.sel=b.dataset.sel; renderSetup(); return; }
     if((b=t.closest('[data-st]'))){ cfg.style=b.dataset.st; renderSetup(); return; }
     if((b=t.closest('[data-n]'))){ cfg.n=parseInt(b.dataset.n,10); renderSetup(); return; }
     if((b=t.closest('[data-act]'))){
@@ -6523,6 +6554,7 @@ const TK_DATA=[
       if(a==='all') GROUPS.forEach(g=>cfg.groups.add(g));
       else if(a==='none') cfg.groups.clear();
       else if(a==='weak') cfg.weakOnly=!cfg.weakOnly;
+      else if(a==='resetrange'){ cfg.from=1; cfg.to=D.length; }
       else if(a==='clearweak'){
         if(b.dataset.arm!=='1'){ b.dataset.arm='1'; b.textContent='もう一度押すとリセット'; b.classList.add('arm');
           setTimeout(function(){ if(b.isConnected){ b.dataset.arm=''; b.textContent='苦手リストをリセット'; b.classList.remove('arm'); } },3000); return; }
