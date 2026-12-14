@@ -503,6 +503,50 @@ header .bar > button, .acu-scope header .bar .fs-ctrl{flex:0 0 auto}
 .acu-modal-body{padding:8px 18px 22px}
 .acu-link{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 .acu-link:hover{filter:brightness(.94)}
+/* ===== 漢方・証検索 ===== */
+.acu-scope [hidden]{display:none !important}
+.acu-scope .kp-modes{display:flex;flex-wrap:wrap;width:100%}
+.acu-scope .kp-modes button{flex:1 1 auto;white-space:nowrap}
+.acu-scope .kp-hint{font-size:.8rem;color:var(--ink-soft);margin:10px 0 8px;line-height:1.6}
+.acu-scope .kp-select{font-family:inherit;font-size:.86rem;padding:8px 6px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);max-width:9em}
+.acu-scope .kp-badge{font-size:.68rem;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;white-space:nowrap;letter-spacing:.05em}
+.acu-scope .kp-b-kanpo{background:#6f8f5e}
+.acu-scope .kp-b-shou{background:#a8623e}
+.acu-scope .kp-b-yaku{background:#5f7f9a}
+.acu-scope .kp-name{font-size:1.2rem}
+.acu-scope .kp-sum{font-size:.7rem}
+.acu-scope .kp-sub{font-size:.75rem;color:var(--ink-soft);margin-left:6px}
+.acu-scope .kp-dim{color:var(--ink-soft)}
+.acu-scope .kp-lnk{border-bottom:1px dotted var(--gold);cursor:pointer;color:var(--accent)}
+.acu-scope .kp-k-shou{color:#a8623e;border-bottom-style:solid}
+.acu-scope .kp-k-kanpo{color:#4f7a3f;border-bottom-style:solid}
+.acu-scope .kp-chip{display:inline-flex;align-items:center;gap:3px;margin:3px 5px 3px 0;padding:3px 10px;font-size:.8rem;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer}
+.acu-scope .kp-chip.kp-lnk{border-bottom:1px solid var(--line)}
+.acu-scope .kp-chip small{color:var(--ink-soft);font-size:.68rem}
+.acu-scope .kp-weak{border-style:dashed}
+.acu-scope .kp-more{background:var(--tag);color:var(--accent)}
+.acu-scope .kp-relblk{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.acu-scope .kp-reltt{font-size:.74rem;color:var(--gold);font-weight:600;letter-spacing:.08em;margin-bottom:5px;border-left:3px solid var(--gold);padding-left:7px}
+.acu-scope .kp-relline{margin:4px 0;font-size:.84rem;line-height:1.9}
+.acu-scope .kp-relline b{font-size:.76rem;color:var(--ink-soft);margin-right:8px;font-weight:600}
+.acu-scope .kp-via{font-size:.66rem;font-weight:400;color:var(--ink-soft);background:var(--tag);border-radius:5px;padding:1px 6px;margin-left:5px}
+.acu-scope .kp-nest{border:1px solid var(--line);border-left:4px solid #a8623e;border-radius:8px;margin:8px 0;background:#fff}
+.acu-scope .kp-nest summary{padding:8px 11px;cursor:pointer;font-weight:600;font-size:.9rem}
+.acu-scope .kp-nestbody{padding:8px 12px 10px;border-top:1px dashed var(--line)}
+.acu-scope .kp-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px}
+.acu-scope .kp-chiplab{font-size:.72rem;color:var(--ink-soft);min-width:5.5em}
+.acu-scope .kp-preset{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.acu-scope .kp-data{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.acu-scope .kp-data summary{font-size:.86rem;color:var(--accent);cursor:pointer}
+.acu-scope .kp-drow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line);margin-top:8px}
+.acu-scope .kp-dname{font-weight:600;font-size:.86rem;min-width:5em}
+.acu-scope .kp-dst{flex:1 1 14em;font-size:.8rem;color:var(--ink-soft);line-height:1.6;word-break:break-all}
+.acu-scope .kp-dmsg{font-size:.76rem;color:var(--neg)}
+.acu-scope .kp-dmsg.kp-err{color:#a33}
+.acu-scope .kp-dact{display:flex;gap:6px}
+.acu-scope .kp-dact .btn{padding:6px 12px;font-size:.82rem}
+.acu-scope .kp-dnote{font-size:.76rem;color:var(--ink-soft);line-height:1.7;margin-top:6px}
+.acu-scope .kp-card .stext,.acu-scope .kp-nestbody .stext{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -516,7 +560,7 @@ header .bar > button, .acu-scope header .bar .fs-ctrl{flex:0 0 auto}
 <div class="wrap">
 <header>
   <h1>東洋医学 弁証・選穴支援アプリ</h1>
-  <p class="lead">経穴検索（主治症⇄経穴）／ 問診 → 症状 → 弁証 → 治療穴 → 徒手検査 → カルテ</p>
+  <p class="lead">経穴検索（主治症⇄経穴）／ 漢方・証検索 ／ 問診 → 症状 → 弁証 → 治療穴 → 徒手検査 → カルテ</p>
   <div class="ver-row">
     <button class="btn-ghost mini" id="openEditBtn" onclick="openEditor()">⚙ データ編集・表示設定</button>
     <button class="btn-ghost mini" onclick="window.open('./manual.html','_blank')">📖 使用説明書</button>
@@ -537,13 +581,14 @@ header .bar > button, .acu-scope header .bar .fs-ctrl{flex:0 0 auto}
   <div class="tabs tabs-search">
     <div class="tab active" data-name="acu_fwd"><span class="n">1</span>主治症→経穴</div>
     <div class="tab" data-name="acu_rev"><span class="n">2</span>経穴名→主治症</div>
+    <div class="tab" data-name="acu_kanpo"><span class="n">3</span>漢方・証検索</div>
   </div>
   <div class="tabs tabs-flow">
-    <div class="tab" data-name="intake"><span class="n">3</span>問診</div>
-    <div class="tab" data-name="symptom"><span class="n">4</span>症状</div>
-    <div class="tab" data-name="test"><span class="n">5</span>徒手検査</div>
-    <div class="tab" data-name="diag"><span class="n">6</span>弁証</div>
-    <div class="tab" data-name="chart"><span class="n">7</span>カルテ</div>
+    <div class="tab" data-name="intake"><span class="n">4</span>問診</div>
+    <div class="tab" data-name="symptom"><span class="n">5</span>症状</div>
+    <div class="tab" data-name="test"><span class="n">6</span>徒手検査</div>
+    <div class="tab" data-name="diag"><span class="n">7</span>弁証</div>
+    <div class="tab" data-name="chart"><span class="n">8</span>カルテ</div>
   </div>
 </div>
 <!-- ============ STEP 1 問診 ============ -->
@@ -620,6 +665,64 @@ header .bar > button, .acu-scope header .bar .fs-ctrl{flex:0 0 auto}
     <div id="rresults"></div>
   </div><!-- /pane-rev -->
 </div><!-- /wrap --></div>
+</section>
+<section class="acu-scope" id="sec_acu_kanpo" data-name="acu_kanpo">
+  <div class="wrap"><div class="pane" id="pane-kp">
+    <div class="search-card">
+      <div class="lbl">検索の起点</div>
+      <div class="seg kp-modes" id="kpMode">
+        <button type="button" data-m="find" class="on">所見・症状から</button>
+        <button type="button" data-m="kanpo">漢方から</button>
+        <button type="button" data-m="yaku">薬物から</button>
+        <button type="button" data-m="shou">証から</button>
+        <button type="button" data-m="acu">経穴から</button>
+      </div>
+      <div class="kp-hint" id="kpHint"></div>
+      <div class="inputrow">
+        <select id="kfield" class="kp-select kp-findonly" aria-label="検索する項目"></select>
+        <input type="text" id="kq" autocomplete="off">
+        <button class="btn kp-findonly" id="kadd" type="button">追加</button>
+        <button class="btn ghost" id="kclear" type="button">クリア</button>
+      </div>
+      <div class="terms kp-findonly" id="kterms"></div>
+      <div class="opts kp-findonly">
+        <div class="opt-row">
+          <span>条件：</span>
+          <div class="seg" id="kAO">
+            <button type="button" data-m="and" class="on">すべて含む (AND)</button>
+            <button type="button" data-m="or">いずれか (OR)</button>
+          </div>
+        </div>
+        <details class="srcfilter">
+          <summary>項目を指定しない語の検索範囲</summary>
+          <div class="kp-preset" id="kpreset">
+            <button class="chip" type="button" data-c="all">すべて</button>
+            <button class="chip" type="button" data-c="myaku">脈診のみ</button>
+            <button class="chip" type="button" data-c="fuku">腹診のみ</button>
+            <button class="chip" type="button" data-c="bou">望診のみ</button>
+            <button class="chip" type="button" data-c="shuchi">主治・病症のみ</button>
+            <button class="chip" type="button" data-c="yaku">薬物のみ</button>
+            <button class="chip" type="button" data-c="shinkyu">鍼灸治療のみ</button>
+          </div>
+          <div class="srcgrid" id="kcats"></div>
+        </details>
+      </div>
+      <div class="suggest kp-findonly">
+        <div class="lbl">よく使うキーワード（押すと、その項目の中だけを検索する語として追加）</div>
+        <div id="kchips"></div>
+      </div>
+    </div>
+
+    <details class="kp-data" id="kpData">
+      <summary>📂 データの読み込み（経穴・漢方・薬物・証）<span id="kpDStat"></span></summary>
+      <div id="kpRows"></div>
+      <input type="file" id="kpFile" accept=".json,.csv,.txt,application/json,text/csv" hidden>
+      <div class="kp-dnote">CSV（UTF-8／Shift-JIS）または JSON を選べます。取り込んだデータはこの端末のブラウザ内にだけ保存され、アプリ本体やサーバーには含まれません。端末を替えたとき・ブラウザのデータを消したときは、もう一度取り込んでください。</div>
+    </details>
+
+    <div class="summary" id="ksummary" style="display:none"></div>
+    <div id="kresults"></div>
+  </div></div>
 </section>
 <section id="sec0" data-name="intake">
   <h2>① 問診表</h2>
@@ -2840,10 +2943,11 @@ function go(target){
   if(name==='chart')renderCharts();
   if(name==='intake')refreshDatalists();
   // 検索タブ：初回表示時に選穴モジュールを初期化（データ読み込み・描画）
-  if((name==='acu_fwd' || name==='acu_rev') && window.AcuModule && !window._acuInited){
+  if((name==='acu_fwd' || name==='acu_rev' || name==='acu_kanpo') && window.AcuModule && !window._acuInited){
     window._acuInited = true;
     AcuModule.init();
   }
+  if(name==='acu_kanpo' && window.AcuModule && AcuModule.kpShow) AcuModule.kpShow();
   if(name==='symptom' && PRIORITY_KEYS.size===0){
     // 症状タブを初めて開いたとき、問診に入力があれば優先症状を反映
     const hasText = ((document.getElementById('q_chief')?.value||'') + (document.getElementById('q_hist')?.value||'')).trim();
@@ -3214,6 +3318,7 @@ function updateImpStatus(){
 }
 function refreshAfterImport(){
   renderSrc(); renderMer(); run(); runRev(); saveState(); updateImpStatus();
+  try{ if(kpBound) kpAfterChange(); }catch(e){}
 }
 function closeImpPreview(){
   const b=$("#impPreview"); if(!b) return;
@@ -3358,7 +3463,7 @@ function run(){
         ${badge}<span class="pt-mer">${esc(p.meridian)}</span>
         <span class="arrow">▶</span>
       </div>
-      <div class="body">${locBlock(p)}${body}</div></div>`;
+      <div class="body">${locBlock(p)}${body}${kpAcuRel(p.name)}</div></div>`;
   }).join("");
   res.querySelectorAll(".card .head").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
 }
@@ -3437,6 +3542,7 @@ function runRev(){
       <div class="body">
         ${locBlock(p)}
         ${body}
+        ${kpAcuRel(p.name)}
       </div></div>`;
   }).join("");
   res.querySelectorAll(".card .head").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
@@ -3496,6 +3602,7 @@ async function acuInit(){
   })();
 
   const ok = await loadData();
+  if(ok){ try{ await kpInit(); }catch(e){ console.warn('漢方データの初期化に失敗:',e); } }
 
   // オーバーレイ除去
   var _ov = document.getElementById('_acu-overlay');
@@ -3530,7 +3637,7 @@ function openDetailByName(name){
         <span class="rev-name">${esc(p.name||'')}</span>${p.reading?`<span class="rev-read">${esc(p.reading)}</span>`:''}
         <span class="pt-mer" style="margin-left:auto">${esc(p.meridian||'')}</span>
       </div>
-      <div class="body" style="display:block">${locBlock(p)}${srcs}</div>
+      <div class="body" style="display:block">${locBlock(p)}${srcs}${kpAcuRel(p.name)}</div>
     </div></div>`;
   }
   modal.classList.add('show');
@@ -3538,7 +3645,551 @@ function openDetailByName(name){
 }
 function hasData(){ return Array.isArray(DATA) && DATA.length>0; }
 
-return { init:acuInit, openDetailByName, hasData, reload:loadData, run, runRev, renderSrc, renderMer };
+// ================= 漢方・証データ（漢方解説／薬物解説／証解説）=================
+//  CSV由来のJSON（先頭列＝名称、2列目＝読み、3列目以降＝各項目）を読み込み、
+//  「漢方 ⇄ 証 ⇄ 経穴」を相互にたどれる索引を作る。
+//  データはアプリ本体には含めず、利用者が各欄から取り込む（CSV／JSON）。
+//  取り込んだデータはこの端末の IndexedDB（acu_extra_v1）にだけ保存し、サーバーには送らない。
+const KP_SLOTS=[
+  {key:"kanpo",label:"漢方解説",head:"漢方名",type:"kanpo"},
+  {key:"yaku", label:"薬物解説",head:"薬物名",type:"yaku"},
+  {key:"shou", label:"証解説",  head:"証名",  type:"shou"}
+];
+// 検索・絞り込み用の項目分類（列見出しから自動判定）
+const KP_CATS=[["shuchi","主治・病症"],["bou","望診"],["myaku","脈診"],["fuku","腹診"],["byouin","病因・病理"],["shinkyu","鍼灸治療"],["kampoTx","漢方治療"],["yaku","薬物（品考・薬効）"],["other","その他"]];
+const KP_CATLABEL=Object.fromEntries(KP_CATS);
+const KP_TYPE_LABEL={kanpo:"漢方",shou:"証",yaku:"薬物"};
+const KP_CHIPS=[
+  ["脈診","myaku",["弦","沈","浮","数","細","滑","緊","洪","芤","革","弱","虚","実"]],
+  ["腹診","fuku",["心下痞硬","臍傍","胸脇苦満","動悸","抵抗","圧痛","拘攣","腹直筋","軟弱","瘀血"]],
+  ["望診","bou",["舌","白苔","黄苔","光沢","痩せ","顔面","乾燥","浮腫"]],
+  ["薬物(品考・薬効)","yaku",["止血","利尿","補血","下痢","外用","有毒","気味"]],
+  ["主治・病症","shuchi",["頭痛","腰痛","不眠","便秘","下痢","咳","めまい","月経","冷え","発熱","神経痛","喘息"]]
+];
+function kpCat(h){
+  h=String(h||"").normalize("NFKC");
+  if(/主治|病症|症状/.test(h)) return "shuchi";
+  if(/望/.test(h)) return "bou";
+  if(/脈/.test(h)) return "myaku";
+  if(/腹/.test(h)) return "fuku";
+  if(/病因|病理/.test(h)) return "byouin";
+  if(/漢方/.test(h)) return "kampoTx";
+  if(/鍼灸|治療穴|選穴/.test(h)) return "shinkyu";
+  if(/品考|薬効|薬理|薬物|生薬/.test(h)) return "yaku";
+  return "other";
+}
+
+let KP_LOCAL={}, KP_ENT=[], KP_BYID=new Map(), KP_ACU_REL=new Map(), KP_RX={}, KP_KIND=new Map(), KP_STAT={};
+let kpMode="find", kpTerms=[], kpAO="and", kpCatOn=new Set(KP_CATS.map(c=>c[0])), kpQs={kanpo:"",yaku:"",shou:"",acu:""};
+let kpExact=false, kpCtx={terms:[],showCats:null}, kpMsg={}, kpVolatile={}, kpPendingSlot=null, kpBound=false;
+
+function kpEsc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function kpNorm(s){return kanaNorm(String(s||""));}
+function kpRe(arr){
+  const a=[...new Set(arr)].filter(Boolean).sort((x,y)=>y.length-x.length);
+  return a.length?new RegExp(a.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g"):null;
+}
+
+// ---- 読み込み（CSV/JSON）----
+async function kpReadText(file){
+  const buf=await file.arrayBuffer();
+  try{ return new TextDecoder("utf-8",{fatal:true}).decode(buf); }
+  catch(_){
+    try{ return new TextDecoder("shift_jis").decode(buf); }
+    catch(e){ throw new Error("文字コードを判別できません（UTF-8 か Shift-JIS で保存してください）"); }
+  }
+}
+function kpParseCSV(text){
+  text=String(text).replace(/^\uFEFF/,"");
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; }
+      else f+=ch;
+    }else{
+      if(ch==='"') q=true;
+      else if(ch===","){ row.push(f); f=""; }
+      else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&text[i+1]==="\n") i++; row.push(f); f=""; rows.push(row); row=[]; }
+      else f+=ch;
+    }
+  }
+  if(f!==""||row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(c=>String(c).trim()!==""));
+}
+function kpRowsToObjects(rows){
+  const seen={};
+  const hs=rows[0].map((h,i)=>{
+    h=String(h||"").trim()||("列"+(i+1));
+    seen[h]=(seen[h]||0)+1;
+    return seen[h]>1?h+"("+seen[h]+")":h;
+  });
+  return rows.slice(1).map(r=>{ const o={}; hs.forEach((h,i)=>{ o[h]=r[i]==null?"":String(r[i]).trim(); }); return o; });
+}
+function kpExtractRows(j){
+  let arr=null;
+  if(Array.isArray(j)) arr=j;
+  else if(j&&typeof j==="object") arr=Array.isArray(j.data)?j.data:(Array.isArray(j.rows)?j.rows:Object.values(j).find(Array.isArray)||null);
+  if(!arr) return null;
+  arr=arr.filter(r=>r&&typeof r==="object"&&!Array.isArray(r));
+  return arr.length?arr:null;
+}
+function kpValidate(slot,rows){
+  const first=Object.keys(rows[0]||{})[0]||"";
+  if(first===slot.head) return null;
+  const other=KP_SLOTS.find(s=>s.head===first);
+  if(other) return `このファイルは「${other.label}」のデータです。「${other.label}」の取り込み欄から読み込んでください。`;
+  if(first==="経絡名"||first==="WHO表記"||first==="経穴名") return "経穴データです。経穴の追加取り込みは「主治症→経穴」タブから行ってください。";
+  return `先頭の列が「${slot.head}」ではありません（先頭列：${first||"なし"}）。`;
+}
+function kpRows(key){ return (KP_LOCAL[key]&&KP_LOCAL[key].rows)||null; }
+
+async function kpLoadLocal(){
+  for(const s of KP_SLOTS){
+    try{
+      const v=await idbGet("kp_"+s.key);
+      if(v&&Array.isArray(v.rows)&&v.rows.length) KP_LOCAL[s.key]=v;
+    }catch(e){ console.warn("漢方データの読み出しに失敗:", s.key, e); }
+  }
+}
+// ---- 索引づくり：漢方・証・薬物をレコード化し、証名・漢方名・経穴名の言及からリンクを張る ----
+function kpBuild(){
+  const ents=[], byId=new Map();
+  for(const slot of [KP_SLOTS[0],KP_SLOTS[2],KP_SLOTS[1]]){        // 漢方 → 証 → 薬物 の順
+    const rows=kpRows(slot.key); if(!rows) continue;
+    for(const row of rows){
+      const keys=Object.keys(row); if(!keys.length) continue;
+      const name=String(row[keys[0]]||"").trim(); if(!name) continue;
+      const reading=String(row[keys[1]]==null?"":row[keys[1]]).trim();
+      const secs=[];
+      keys.slice(2).forEach(h=>{
+        const t=String(row[h]==null?"":row[h]).trim();
+        if(t) secs.push({cat:kpCat(h),label:h,text:t});
+      });
+      // 薬物解説は、同名の漢方があればそこへ合流（同じ本文は重複させない）
+      let e=slot.key==="yaku"?(byId.get("kanpo:"+name)||null):(byId.get(slot.type+":"+name)||null);
+      if(e){
+        for(const s of secs) if(!e.sections.some(x=>x.text===s.text)) e.sections.push(s);
+        if(!e.reading&&reading) e.reading=reading;
+        continue;
+      }
+      e={id:slot.type+":"+name,type:slot.type,name,reading,sections:secs,acu:[],shou:[],kanpo:[],weak:[],yaku:[]};
+      ents.push(e); byId.set(e.id,e);
+    }
+  }
+  const acuNames=[...new Set((typeof DATA!=="undefined"?DATA:[]).map(p=>p.name).filter(Boolean))];
+  const shouNames=ents.filter(e=>e.type==="shou").map(e=>e.name);
+  const kanpoNames=ents.filter(e=>e.type==="kanpo").map(e=>e.name);
+  KP_KIND=new Map();
+  acuNames.forEach(n=>KP_KIND.set(n,"acu"));
+  shouNames.forEach(n=>KP_KIND.set(n,"shou"));
+  kanpoNames.forEach(n=>KP_KIND.set(n,"kanpo"));
+  const rxShin=kpRe([...acuNames,...shouNames]), rxKamp=kpRe(kanpoNames);
+  KP_RX={shinkyu:rxShin,kampoTx:rxKamp};
+
+  const link=(arr,n,via)=>{ const o=arr.find(x=>x.n===n); if(o) o.via[via]=1; else arr.push({n,via:{[via]:1}}); };
+  for(const e of ents){
+    for(const s of e.sections){
+      if(s.cat==="shinkyu"&&rxShin){
+        const rx=new RegExp(rxShin.source,"g"); let m;
+        while((m=rx.exec(s.text))){
+          const n=m[0], kind=KP_KIND.get(n);
+          if(kind==="acu"){ if(!e.acu.includes(n)) e.acu.push(n); }
+          else if(kind==="shou"&&n!==e.name){
+            link(e.shou,n,"a");                                   // a：鍼灸治療の記述に証名がある
+            const se=byId.get("shou:"+n);
+            if(se&&e.type==="kanpo") link(se.kanpo,e.name,"a");
+          }
+        }
+      }else if(e.type==="yaku"&&rxKamp&&(s.cat==="yaku"||s.cat==="other")){
+        const rx=new RegExp(rxKamp.source,"g"); let m;
+        while((m=rx.exec(s.text))){
+          const n=m[0], prev=s.text[m.index-1]||"", next=s.text[m.index+n.length]||"";
+          if(/[加去合変]/.test(next)||/[加合]/.test(prev)){ if(!e.weak.includes(n)) e.weak.push(n); }
+          else{
+            link(e.kanpo,n,"c");                                  // c：薬物の本文に漢方名がある
+            const ke=byId.get("kanpo:"+n);
+            if(ke&&!ke.yaku.includes(e.name)) ke.yaku.push(e.name);
+          }
+        }
+      }else if(s.cat==="kampoTx"&&rxKamp&&e.type==="shou"){
+        const rx=new RegExp(rxKamp.source,"g"); let m;
+        while((m=rx.exec(s.text))){
+          const n=m[0], prev=s.text[m.index-1]||"", next=s.text[m.index+n.length]||"";
+          if(/[加去合変]/.test(next)||/[加合]/.test(prev)){ if(!e.weak.includes(n)) e.weak.push(n); }   // 加減方・合方の記載
+          else{
+            link(e.kanpo,n,"b");                                  // b：証の漢方治療に漢方名がある
+            const ke=byId.get("kanpo:"+n);
+            if(ke) link(ke.shou,e.name,"b");
+          }
+        }
+      }
+    }
+  }
+  for(const e of ents){ const st=new Set(e.kanpo.map(x=>x.n)); e.weak=e.weak.filter(n=>!st.has(n)); }
+  KP_ACU_REL=new Map();
+  for(const e of ents) for(const n of e.acu){ if(!KP_ACU_REL.has(n)) KP_ACU_REL.set(n,[]); KP_ACU_REL.get(n).push(e.id); }
+  KP_ENT=ents; KP_BYID=byId;
+  KP_STAT={
+    kanpo:ents.filter(e=>e.type==="kanpo").length, shou:ents.filter(e=>e.type==="shou").length, yaku:ents.filter(e=>e.type==="yaku").length,
+    kanpoWithShou:ents.filter(e=>e.type==="kanpo"&&e.shou.length).length,
+    yakuPairs:ents.filter(e=>e.type==="yaku").reduce((a,e)=>a+e.kanpo.length,0),
+    pairs:ents.filter(e=>e.type==="kanpo").reduce((a,e)=>a+e.shou.filter(x=>byId.has("shou:"+x.n)).length,0),
+    acu:KP_ACU_REL.size
+  };
+}
+
+// ---- 表示部品 ----
+function kpChips(names,mode,weak){
+  return names.map(n=>`<span class="kp-chip kp-jump${weak?" kp-weak":""}" data-m="${mode}" data-q="${kpEsc(n)}" role="button" tabindex="0">${kpEsc(n)}${weak?"<small>（加減方）</small>":""}</span>`).join("");
+}
+function kpRich(text,cat,terms){
+  const base=cat==="shinkyu"?KP_RX.shinkyu:((cat==="kampoTx"||cat==="yaku"||cat==="other")?KP_RX.kampoTx:null);
+  if(!base) return hl(text,terms);
+  const rx=new RegExp(base.source,"g"); let out="", last=0, m;
+  while((m=rx.exec(text))){
+    out+=hl(text.slice(last,m.index),terms);
+    const kind=KP_KIND.get(m[0]);
+    out+=`<span class="kp-lnk kp-k-${kind}" data-kind="${kind}" data-n="${kpEsc(m[0])}" role="button" tabindex="0">${hl(m[0],terms)}</span>`;
+    last=m.index+m[0].length;
+  }
+  return out+hl(text.slice(last),terms);
+}
+function kpSecHTML(s,terms){
+  const ts=(terms||[]).filter(x=>!x.cat||x.cat===s.cat).map(x=>x.t);
+  return `<div class="src"><div class="sname">${kpEsc(s.label)}</div><div class="stext">${kpRich(s.text,s.cat,ts)}</div></div>`;
+}
+function kpKanpoLines(se,cur){
+  const skip=n=>cur&&n===cur.name;
+  const b=se.kanpo.filter(x=>x.via.b&&!skip(x.n)).map(x=>x.n);
+  const a=se.kanpo.filter(x=>x.via.a&&!x.via.b&&!skip(x.n)).map(x=>x.n);
+  const w=se.weak.filter(n=>!skip(n));
+  let h="";
+  if(b.length||w.length) h+=`<div class="kp-relline"><b>この証の漢方治療に記載</b>${kpChips(b,"kanpo")}${kpChips(w,"kanpo",true)}</div>`;
+  if(a.length) h+=`<div class="kp-relline"><b>鍼灸治療でこの証を示す漢方</b>${kpChips(a,"kanpo")}</div>`;
+  return h;
+}
+function kpRelHTML(e){
+  let h="";
+  const tag=v=>(v.a?'<span class="kp-via">鍼灸治療に記載</span>':"")+(v.b?'<span class="kp-via">証の漢方治療に記載</span>':"");
+  const shous=e.shou.filter(x=>KP_BYID.has("shou:"+x.n)&&KP_BYID.get("shou:"+x.n)!==e);
+  if(shous.length){
+    h+=`<div class="kp-relblk"><div class="kp-reltt">併記｜関連する証（${shous.length}）</div>`;
+    for(const x of shous){
+      const se=KP_BYID.get("shou:"+x.n);
+      h+=`<details class="kp-nest"><summary><span class="kp-badge kp-b-shou">証</span> ${kpEsc(x.n)} ${tag(x.via)}</summary>`
+        +`<div class="kp-nestbody">${se.sections.map(s=>kpSecHTML(s,[])).join("")}${kpKanpoLines(se,e)}</div></details>`;
+    }
+    h+=`</div>`;
+  }
+  if(e.type==="shou"){
+    const l=kpKanpoLines(e,null);
+    if(l) h+=`<div class="kp-relblk"><div class="kp-reltt">併記｜関連する漢方</div>${l}</div>`;
+  }
+  if(e.type==="yaku"&&(e.kanpo.length||e.weak.length)){
+    h+=`<div class="kp-relblk"><div class="kp-reltt">併記｜この生薬の解説に出る漢方（${e.kanpo.length+e.weak.length}）</div><div class="kp-relline">${kpChips(e.kanpo.map(x=>x.n),"kanpo")}${kpChips(e.weak,"kanpo",true)}</div></div>`;
+  }
+  if(e.type==="kanpo"&&e.yaku.length){
+    h+=`<div class="kp-relblk"><div class="kp-reltt">併記｜解説にこの漢方が出る生薬（${e.yaku.length}）</div><div class="kp-relline">${kpChips(e.yaku,"yaku")}</div></div>`;
+  }
+  if(e.acu.length){
+    h+=`<div class="kp-relblk"><div class="kp-reltt">鍼灸治療に出る経穴（${e.acu.length}）</div>`
+      +e.acu.map(n=>`<span class="kp-chip kp-lnk" data-kind="acu" data-n="${kpEsc(n)}" role="button" tabindex="0">${kpEsc(n)}</span>`).join("")+`</div>`;
+  }
+  return h;
+}
+function kpBodyHTML(e){
+  const secs=kpCtx.showCats?e.sections.filter(s=>kpCtx.showCats.has(s.cat)):e.sections;
+  let h=secs.map(s=>kpSecHTML(s,kpCtx.terms)).join("");
+  if(!h) h=`<div class="src"><div class="stext kp-dim">（選択中の項目に該当する本文がありません）</div></div>`;
+  return h+kpRelHTML(e);
+}
+function kpCardHTML(e,badge){
+  const parts=[];
+  if(e.shou.length) parts.push("証"+e.shou.length);
+  if(e.kanpo.length) parts.push("漢方"+e.kanpo.length);
+  if(e.yaku.length) parts.push("生薬"+e.yaku.length);
+  if(e.acu.length) parts.push("経穴"+e.acu.length);
+  return `<div class="card kp-card" data-eid="${kpEsc(e.id)}"><div class="head">`
+    +`<span class="kp-badge kp-b-${e.type}">${KP_TYPE_LABEL[e.type]}</span>`
+    +`<span class="pt-name kp-name">${kpEsc(e.name)}</span>${e.reading?`<span class="pt-read">${kpEsc(e.reading)}</span>`:""}`
+    +(badge?`<span class="pt-badge">${badge}</span>`:"")
+    +`<span class="pt-mer kp-sum">${parts.join("・")}</span><span class="arrow">▶</span></div><div class="body"></div></div>`;
+}
+function kpToggle(card){
+  if(!card.dataset.built){
+    const e=KP_BYID.get(card.dataset.eid);
+    if(e) card.querySelector(".body").innerHTML=kpBodyHTML(e);
+    card.dataset.built="1";
+  }
+  card.classList.toggle("open");
+}
+
+// ---- 検索 ----
+function kpSearchFind(){
+  const out=[];
+  for(const e of KP_ENT){
+    let hit=0, occ=0;
+    for(const t of kpTerms){
+      const secs=e.sections.filter(s=>t.cat?s.cat===t.cat:kpCatOn.has(s.cat));
+      const blob=secs.map(s=>s.text).join("　");
+      if(blob.includes(t.t)){ hit++; occ+=blob.split(t.t).length-1; }
+    }
+    if(kpAO==="and"?hit===kpTerms.length:hit>0) out.push({e,hit,occ});
+  }
+  out.sort((a,b)=>b.hit-a.hit||b.occ-a.occ);
+  return out;
+}
+function kpSearchName(type,q){
+  const qq=q.trim(), qn=kpNorm(qq);
+  let list=KP_ENT.filter(e=>e.type===type);
+  if(qq){
+    const isEx=e=>e.name===qq||(e.reading&&kpNorm(e.reading)===qn);
+    const ex=list.filter(isEx);
+    if(kpExact&&ex.length) return ex;
+    list=list.filter(e=>e.name.includes(qq)||(e.reading&&kpNorm(e.reading).includes(qn)));
+    list.sort((a,b)=>(isEx(a)?0:1)-(isEx(b)?0:1)||a.name.length-b.name.length);
+  }else if(type==="kanpo"||type==="yaku"){
+    list=list.slice().sort((a,b)=>kpNorm(a.reading||a.name).localeCompare(kpNorm(b.reading||b.name),"ja"));
+  }
+  return list;
+}
+function kpSearchAcu(q){
+  const qq=q.trim(); if(!qq) return {list:[],acus:[]};
+  const qn=kpNorm(qq);
+  const all=(typeof DATA!=="undefined"?DATA:[]);
+  let acus=all.filter(p=>(p.name||"").includes(qq)||(p.reading&&kpNorm(p.reading).includes(qn))).map(p=>p.name);
+  if(kpExact&&acus.includes(qq)) acus=[qq];
+  const set=new Set(acus);
+  const ord={shou:0,kanpo:1,yaku:2};
+  const list=KP_ENT.filter(e=>e.acu.some(n=>set.has(n)))
+    .sort((a,b)=>ord[a.type]-ord[b.type]||b.acu.filter(n=>set.has(n)).length-a.acu.filter(n=>set.has(n)).length);
+  return {list,acus:[...set]};
+}
+
+function kpEmpty(big,msg){ return `<div class="empty"><div class="big">${big}</div>${msg}</div>`; }
+function kpRender(){
+  const sum=$("#ksummary"), res=$("#kresults"); if(!sum||!res) return;
+  if(!KP_ENT.length){
+    sum.style.display="none";
+    res.innerHTML=kpEmpty("漢","漢方・証のデータが読み込まれていません。<br><small>上の「データの読み込み」から、漢方・薬物・証のCSVまたはJSONを取り込んでください。</small>");
+    return;
+  }
+  let items=[], note="", terms=[], showCats=null, badgeFn=()=>"";
+  if(kpMode==="find"){
+    if(!kpTerms.length){ sum.style.display="none"; res.innerHTML=kpEmpty("証","脈診・腹診・望診・症状などのキーワードを追加してください。<br><small>項目を選んで追加すると、その項目の中だけを検索します。</small>"); return; }
+    items=kpSearchFind();
+    terms=kpTerms;
+    showCats=new Set([...kpCatOn,...kpTerms.map(t=>t.cat).filter(Boolean)]);
+    const all=kpCatOn.size===KP_CATS.length;
+    note=`${kpAO==="and"?"すべて含む":"いずれか含む"}／${all?"全項目":[...kpCatOn].map(c=>KP_CATLABEL[c]).join("・")}`;
+    if(kpAO==="or"&&kpTerms.length>1) badgeFn=x=>`${x.hit}/${kpTerms.length}`;
+    items=items.map(x=>({e:x.e,badge:badgeFn(x)}));
+  }else if(kpMode==="acu"){
+    const q=kpQs.acu||"";
+    if(!q.trim()){ sum.style.display="none"; res.innerHTML=kpEmpty("穴","経穴名または読みを入力すると、その経穴を鍼灸治療に用いる証・漢方を表示します。"); return; }
+    const r=kpSearchAcu(q);
+    items=r.list.map(e=>({e,badge:""}));
+    terms=r.acus.map(n=>({t:n,cat:null}));
+    note=r.acus.length?`経穴：${r.acus.slice(0,8).join("・")}${r.acus.length>8?" ほか"+(r.acus.length-8)+"穴":""}`:"一致する経穴がありません";
+  }else{
+    const q=kpQs[kpMode]||"";
+    items=kpSearchName(kpMode,q).map(e=>({e,badge:""}));
+    note=q.trim()?`「${q.trim()}」`:"全件";
+  }
+  kpCtx={terms,showCats};
+  const nK=items.filter(x=>x.e.type!=="shou").length, nS=items.length-nK;
+  sum.style.display="flex";
+  sum.innerHTML=`<div class="cnt">該当 <b>${items.length}</b> 件<span class="kp-sub">（漢方・薬物 ${nK}／証 ${nS}）</span></div><div class="note">${kpEsc(note)}</div>`;
+  if(!items.length){ res.innerHTML=kpEmpty("該","該当するものが見つかりませんでした"); return; }
+  res.innerHTML=items.map(x=>kpCardHTML(x.e,x.badge)).join("");
+  if(items.length===1) kpToggle(res.querySelector(".card"));
+}
+
+// ---- 画面の同期 ----
+const KP_MODES={
+  find:{ph:"例：弦、胸脇苦満、頭痛 …（1つずつ入力して追加）",hint:"脈診・腹診・望診・症状などの所見から、該当する漢方と証を探します。"},
+  kanpo:{ph:"漢方名・読みで検索（例：逍遥散／しょうようさん）　空欄で全件",hint:"漢方名から、解説・関連する証・鍼灸治療の経穴・解説に挙げる生薬を表示します。"},
+  yaku:{ph:"生薬名・読みで検索（例：桂枝、けいし）　空欄で全件",hint:"生薬名から、品考・薬効・薬理と、解説に出る漢方を表示します。薬効の語で探すときは「所見・症状から」で項目に薬物を選びます。"},
+  shou:{ph:"証名・読みで検索（例：肝虚、かんきょ）　空欄で全件",hint:"証名から、脈証・腹証・治療法と、関連する漢方・経穴を表示します。"},
+  acu:{ph:"経穴名・読みで検索（例：太渓、たいけい）",hint:"経穴名から、その経穴を鍼灸治療に用いる証・漢方を表示します。"}
+};
+function kpTermLabel(t){ return (t.cat?KP_CATLABEL[t.cat]+"：":"")+t.t; }
+function kpSyncUI(){
+  const seg=$("#kpMode"); if(!seg) return;
+  seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===kpMode));
+  const M=KP_MODES[kpMode];
+  $("#kpHint").textContent=M.hint;
+  const q=$("#kq"); q.placeholder=M.ph; q.value=kpMode==="find"?"":(kpQs[kpMode]||"");
+  document.querySelectorAll("#sec_acu_kanpo .kp-findonly").forEach(el=>{ el.hidden=kpMode!=="find"; });
+  $("#kterms").innerHTML=kpTerms.map((t,i)=>`<span class="term"><b>${kpEsc(kpTermLabel(t))}</b><span data-i="${i}">×</span></span>`).join("");
+  $("#kAO").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===kpAO));
+  $("#kcats").innerHTML=KP_CATS.map(([k,l])=>`<span class="chk ${kpCatOn.has(k)?"on":""}" data-c="${k}"><span class="chkbox">${kpCatOn.has(k)?"✓":""}</span><span class="chklbl">${l}</span></span>`).join("");
+  const fs=$("#kfield");
+  if(fs&&!fs.options.length) fs.innerHTML='<option value="">全項目</option>'+KP_CATS.filter(c=>c[0]!=="other").map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+  const ch=$("#kchips");
+  if(ch&&!ch.children.length) ch.innerHTML=KP_CHIPS.map(([lab,cat,arr])=>`<div class="kp-chiprow"><span class="kp-chiplab">${lab}</span>${arr.map(t=>`<button class="chip" type="button" data-c="${cat}" data-t="${kpEsc(t)}">${kpEsc(t)}</button>`).join("")}</div>`).join("");
+}
+function kpSave(){ try{ localStorage.setItem("kp_state",JSON.stringify({mode:kpMode,terms:kpTerms,ao:kpAO,cats:[...kpCatOn],qs:kpQs})); }catch(e){} }
+function kpLoadState(){
+  try{
+    const s=JSON.parse(localStorage.getItem("kp_state")||"null"); if(!s) return;
+    if(KP_MODES[s.mode]) kpMode=s.mode;
+    if(Array.isArray(s.terms)) kpTerms=s.terms.filter(t=>t&&typeof t.t==="string"&&t.t);
+    if(s.ao==="or") kpAO="or";
+    if(Array.isArray(s.cats)){ const c=s.cats.filter(k=>KP_CATLABEL[k]); if(c.length) kpCatOn=new Set(c); }
+    if(s.qs&&typeof s.qs==="object") for(const k of ["kanpo","yaku","shou","acu"]) if(typeof s.qs[k]==="string") kpQs[k]=s.qs[k];
+  }catch(e){}
+}
+function kpAddTerm(t,cat){
+  t=String(t||"").trim(); if(!t) return;
+  if(cat===undefined){ const fs=$("#kfield"); cat=(fs&&fs.value)||null; }
+  if(kpTerms.some(x=>x.t===t&&(x.cat||null)===(cat||null))){ toast("既に追加済みです"); return; }
+  kpTerms.push({t,cat:cat||null});
+  kpSave(); kpSyncUI(); kpRender();
+}
+function kpJump(mode,q){
+  kpMode=(mode==="shou"||mode==="kanpo"||mode==="yaku"||mode==="acu")?mode:"kanpo";
+  kpQs[kpMode]=q; kpExact=true; kpSave();
+  const modal=document.getElementById("acuModal"); if(modal) modal.classList.remove("show");
+  go("acu_kanpo");                 // タブ切替（kpShow で再描画される）
+}
+
+// ---- データ読み込み欄 ----
+function kpStatusText(s){
+  const L=KP_LOCAL[s.key];
+  if(L) return `取り込み済み：${L.name}（${L.count}件・${new Date(L.savedAt).toLocaleDateString("ja-JP")}）`+(kpVolatile[s.key]?"　※この端末には保存できていません":"");
+  return "未読み込み（「取り込む」からCSVまたはJSONを選択）";
+}
+function kpRenderData(){
+  const box=$("#kpRows"); if(!box) return;
+  const n=(typeof DATA!=="undefined")?DATA.length:0;
+  let h=`<div class="kp-drow"><div class="kp-dname">経穴</div><div class="kp-dst">${n}穴（acupoints.json${IMPORTS&&IMPORTS.length?`＋追加データ${IMPORTS.length}件`:""}）<div class="kp-dmsg">追加取り込みは「主治症→経穴」タブにあります</div></div><div class="kp-dact"><button class="btn ghost" type="button" data-act="goacu">取り込み画面へ</button></div></div>`;
+  for(const s of KP_SLOTS){
+    h+=`<div class="kp-drow" data-k="${s.key}"><div class="kp-dname">${s.label}</div><div class="kp-dst">${kpEsc(kpStatusText(s))}`
+      +(kpMsg[s.key]?`<div class="kp-dmsg ${/^読み込めません/.test(kpMsg[s.key])?"kp-err":""}">${kpEsc(kpMsg[s.key])}</div>`:"")
+      +`</div><div class="kp-dact"><button class="btn ghost" type="button" data-act="imp">📥 取り込む</button>`
+      +(KP_LOCAL[s.key]?`<button class="btn ghost" type="button" data-act="del">削除</button>`:"")+`</div></div>`;
+  }
+  box.innerHTML=h;
+  const st=$("#kpDStat");
+  if(st) st.textContent=KP_ENT.length?`　漢方${KP_STAT.kanpo}・証${KP_STAT.shou}${KP_STAT.yaku?"・薬物"+KP_STAT.yaku:""}（漢方↔証 ${KP_STAT.pairs}組${KP_STAT.yaku?"／薬物→漢方 "+KP_STAT.yakuPairs+"件":""}／経穴リンク ${KP_STAT.acu}穴）`:"　未読み込み";
+  const det=$("#kpData"); if(det&&!KP_ENT.length) det.open=true;
+}
+async function kpImport(slot,file){
+  try{
+    const text=await kpReadText(file), t=text.replace(/^\uFEFF/,"").trim();
+    let rows;
+    if(t[0]==="["||t[0]==="{"){
+      let j; try{ j=JSON.parse(t); }catch(_){ throw new Error("JSONとして読み取れません"); }
+      rows=kpExtractRows(j);
+    }else{
+      const r=kpParseCSV(text); if(r.length<2) throw new Error("データ行がありません");
+      rows=kpRowsToObjects(r);
+    }
+    if(!rows) throw new Error("データの配列が見つかりません");
+    const err=kpValidate(slot,rows); if(err) throw new Error(err);
+    KP_LOCAL[slot.key]={name:file.name,savedAt:Date.now(),count:rows.length,rows};
+    kpVolatile[slot.key]=false;
+    try{ await idbSet("kp_"+slot.key,KP_LOCAL[slot.key]); try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(_){} }
+    catch(e){ kpVolatile[slot.key]=true; console.warn("漢方データの保存に失敗:",e); }
+    kpMsg[slot.key]=`${rows.length}件を読み込みました`;
+    kpAfterChange();
+    toast(`${slot.label}を取り込みました（${rows.length}件）`);
+  }catch(e){
+    kpMsg[slot.key]="読み込めませんでした："+(e.message||e);
+    kpRenderData();
+  }
+}
+async function kpDelete(slot){
+  if(!confirm(`取り込んだ「${slot.label}」を、この端末から削除します。よろしいですか？（元のファイルは消えません）`)) return;
+  delete KP_LOCAL[slot.key]; kpVolatile[slot.key]=false; kpMsg[slot.key]="";
+  try{ await idbDel("kp_"+slot.key); }catch(e){ console.warn("削除に失敗:",e); }
+  kpAfterChange(); toast(`${slot.label}の取り込みを削除しました`);
+}
+function kpAfterChange(){
+  kpBuild(); kpRenderData(); kpRender();
+  try{ run(); runRev(); }catch(e){}
+}
+
+function kpBindUI(){
+  if(kpBound) return; kpBound=true;
+  $("#kpMode").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; kpMode=b.dataset.m; kpExact=false; kpSave(); kpSyncUI(); kpRender(); };
+  $("#kadd").onclick=()=>kpAddTerm($("#kq").value);
+  $("#kq").addEventListener("keydown",e=>{
+    if(e.key!=="Enter") return;
+    if(kpMode==="find") kpAddTerm($("#kq").value); else { kpQs[kpMode]=$("#kq").value; kpExact=false; kpSave(); kpRender(); }
+  });
+  let tm;
+  $("#kq").addEventListener("input",e=>{
+    if(kpMode==="find") return;
+    kpQs[kpMode]=e.target.value; kpExact=false; kpSave();
+    clearTimeout(tm); tm=setTimeout(kpRender,120);
+  });
+  $("#kclear").onclick=()=>{ if(kpMode==="find") kpTerms=[]; else kpQs[kpMode]=""; kpExact=false; kpSave(); kpSyncUI(); kpRender(); };
+  $("#kterms").onclick=e=>{ const s=e.target.closest("span[data-i]"); if(!s) return; kpTerms.splice(+s.dataset.i,1); kpSave(); kpSyncUI(); kpRender(); };
+  $("#kAO").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; kpAO=b.dataset.m; kpSave(); kpSyncUI(); kpRender(); };
+  $("#kcats").onclick=e=>{
+    const c=e.target.closest(".chk"); if(!c) return;
+    const k=c.dataset.c; if(kpCatOn.has(k)){ if(kpCatOn.size>1) kpCatOn.delete(k); } else kpCatOn.add(k);
+    kpSave(); kpSyncUI(); kpRender();
+  };
+  $("#kpreset").onclick=e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    kpCatOn=b.dataset.c==="all"?new Set(KP_CATS.map(c=>c[0])):new Set([b.dataset.c]);
+    kpSave(); kpSyncUI(); kpRender();
+  };
+  $("#kchips").onclick=e=>{ const b=e.target.closest("button.chip"); if(b) kpAddTerm(b.dataset.t,b.dataset.c); };
+  $("#kresults").onclick=e=>{
+    const h=e.target.closest(".card .head"); if(h&&$("#kresults").contains(h)) kpToggle(h.parentElement);
+  };
+  $("#kpRows").onclick=e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    const row=b.closest(".kp-drow"); const slot=KP_SLOTS.find(s=>s.key===(row&&row.dataset.k));
+    if(b.dataset.act==="goacu"){ go("acu_fwd"); setTimeout(()=>{ const x=$("#impBtn"); if(x&&x.scrollIntoView) x.scrollIntoView({block:"center"}); },50); return; }
+    if(!slot) return;
+    if(b.dataset.act==="imp"){ kpPendingSlot=slot; $("#kpFile").click(); }
+    if(b.dataset.act==="del") kpDelete(slot);
+  };
+  $("#kpFile").onchange=e=>{
+    const input=e.target, f=input.files&&input.files[0], slot=kpPendingSlot;
+    if(f&&slot) kpImport(slot,f).finally(()=>{ input.value=""; }); else input.value="";
+  };
+  // 本文中の経穴名・証名・漢方名、および関連チップのクリック（画面のどこからでも動く）
+  document.addEventListener("click",e=>{
+    const j=e.target.closest&&e.target.closest(".kp-jump");
+    if(j){ e.preventDefault(); kpJump(j.dataset.m,j.dataset.q); return; }
+    const l=e.target.closest&&e.target.closest(".kp-lnk");
+    if(l){
+      const k=l.dataset.kind, n=l.dataset.n;
+      if(k==="acu") openDetailByName(n); else kpJump(k,n);
+    }
+  });
+  document.addEventListener("keydown",e=>{
+    if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".kp-jump,.kp-lnk")){ e.preventDefault(); e.target.click(); }
+  });
+}
+
+// この経穴を鍼灸治療に用いる証・漢方（経穴カード・詳細モーダルに併記する）
+function kpAcuRel(name){
+  const ids=KP_ACU_REL.get(name); if(!ids||!ids.length) return "";
+  const shou=[], kan=[];
+  for(const id of ids){ const e=KP_BYID.get(id); if(e) (e.type==="shou"?shou:kan).push(e.name); }
+  const LIM=12;
+  let h=`<div class="src kp-rel"><div class="sname">この経穴を鍼灸治療に用いる 証・漢方</div><div class="stext">`;
+  if(shou.length) h+=`<div class="kp-relline"><b>証</b>${kpChips(shou,"shou")}</div>`;
+  if(kan.length) h+=`<div class="kp-relline"><b>漢方</b>${kpChips(kan.slice(0,LIM),"kanpo")}</div>`;
+  h+=`<div class="kp-relline"><span class="kp-chip kp-jump kp-more" data-m="acu" data-q="${kpEsc(name)}" role="button" tabindex="0">一覧で見る（証${shou.length}・漢方${kan.length}）→</span></div></div></div>`;
+  return h;
+}
+async function kpInit(){
+  kpLoadState();
+  try{ await kpLoadLocal(); }catch(e){}
+  kpBuild(); kpBindUI(); kpSyncUI(); kpRenderData(); kpRender();
+}
+function kpShow(){ if(!kpBound) return; kpSyncUI(); kpRenderData(); kpRender(); }
+
+return { init:acuInit, openDetailByName, hasData, reload:loadData, run, runRev, renderSrc, renderMer, kpShow };
 })();
 
 // acu_fwd がデフォルト表示タブのため、AcuModule定義直後に自動で読み込みを開始する
