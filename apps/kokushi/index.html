@@ -4466,8 +4466,9 @@ function showQuestion() {
   }
 
   // 選択肢の表示順を決定
+  // ※問題検索から開いた問題は、設定に関わらず元の選択肢順のまま表示する
   let order = [0, 1, 2, 3];
-  if (state.settings.shuffleChoices) order = shuffleArray(order);
+  if (state.settings.shuffleChoices && state.currentMode !== 'search') order = shuffleArray(order);
   state.currentChoiceOrder = order;
 
   const choicesDiv = document.getElementById('q-choices');
