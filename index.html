@@ -54,31 +54,6 @@
   }catch(e){}
 })();
 
-/* ===== コピー無効化（コンテンツ保護）===== 常時動作（iframe内外問わず）
-   .selectable クラスの要素（メールアドレス等）は選択・コピーを許可。 */
-(function(){
-  var cpCss = document.createElement('style');
-  cpCss.textContent =
-    'html{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;' +
-    '-webkit-touch-callout:none;}' +
-    'input,textarea,[contenteditable="true"],[contenteditable=""],.selectable{' +
-    '-webkit-user-select:text !important;-moz-user-select:text !important;' +
-    '-ms-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important;}';
-  (document.head||document.documentElement).appendChild(cpCss);
-  function isAllowed(t){
-    if(!t) return false;
-    var tag=(t.tagName||'').toLowerCase();
-    if(tag==='input'||tag==='textarea') return true;
-    if(t.isContentEditable) return true;
-    // selectable クラスを持つ要素またはその子孫
-    if(t.closest && t.closest('.selectable')) return true;
-    return false;
-  }
-  document.addEventListener('contextmenu', function(e){ if(!isAllowed(e.target)) e.preventDefault(); }, {capture:true});
-  document.addEventListener('copy',      function(e){ if(!isAllowed(e.target)) e.preventDefault(); }, {capture:true});
-  document.addEventListener('cut',       function(e){ if(!isAllowed(e.target)) e.preventDefault(); }, {capture:true});
-  document.addEventListener('dragstart', function(e){ if(!isAllowed(e.target)) e.preventDefault(); }, {capture:true});
-})();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">

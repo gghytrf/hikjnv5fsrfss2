@@ -53,26 +53,6 @@
     if(document.head){ injectCss(); }
     else { document.addEventListener('DOMContentLoaded', injectCss); }
   }catch(e){}
-  // ===== コピー無効化（コンテンツ保護）=====
-  var cpCss = document.createElement('style');
-  cpCss.textContent =
-    'html{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;' +
-    '-webkit-touch-callout:none;}' +
-    'input,textarea,[contenteditable="true"],[contenteditable=""]{' +
-    '-webkit-user-select:text !important;-moz-user-select:text !important;' +
-    '-ms-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important;}';
-  (document.head||document.documentElement).appendChild(cpCss);
-  var isEditable = function(t){
-    if(!t) return false;
-    var tag=(t.tagName||'').toLowerCase();
-    if(tag==='input'||tag==='textarea') return true;
-    if(t.isContentEditable) return true;
-    return false;
-  };
-  document.addEventListener('contextmenu', function(e){ if(!isEditable(e.target)) e.preventDefault(); }, {capture:true});
-  document.addEventListener('copy',      function(e){ if(!isEditable(e.target)) e.preventDefault(); }, {capture:true});
-  document.addEventListener('cut',       function(e){ if(!isEditable(e.target)) e.preventDefault(); }, {capture:true});
-  document.addEventListener('dragstart', function(e){ if(!isEditable(e.target)) e.preventDefault(); }, {capture:true});
 
   })();
 </script>
@@ -2727,7 +2707,7 @@ function showExamQuestion() {
     div.className = 'choice' + (userAnswer === num ? ' selected' : '');
     div.dataset.origIdx = origIdx + 1; // 元の選択肢番号(1始まり)
     div.innerHTML = `<span class="num">${num}.</span><span style="flex:1;">${escapeHtml(q.choices[origIdx])}</span>`;
-    div.onclick = () => examSelectChoice(num);
+    div.onclick = () => { if (hasSelectionIn(div)) return; examSelectChoice(num); };
     // 選択肢メモボタン
     const noteWrap = document.createElement('div');
     noteWrap.className = 'choice-note-wrap';
@@ -2769,6 +2749,12 @@ function showExamQuestion() {
   document.getElementById('exam-next-btn').textContent = isLast ? '試験終了 →' : '次へ →';
 
   showScreen('exam-running', '本試験形式モード', `${examState.examType === 'hari_kyu' ? 'はりきゅう' : 'あマ指'}${examState.isHalf ? ' ハーフ' : ''}`);
+}
+
+// 選択肢の文字を選択している間は、解答として扱わない
+function hasSelectionIn(el) {
+  const sel = window.getSelection();
+  return !!sel && !sel.isCollapsed && sel.toString().trim() !== '' && el.contains(sel.anchorNode);
 }
 
 function examSelectChoice(num) {
@@ -4478,7 +4464,7 @@ function showQuestion() {
     div.className = 'choice';
     div.dataset.origIdx = origIdx + 1; // 1始まり
     div.innerHTML = `<span class="num">${displayIdx + 1}.</span><span style="flex:1;">${escapeHtml(q.choices[origIdx])}</span>`;
-    div.onclick = () => selectChoice(div, origIdx + 1);
+    div.onclick = () => { if (hasSelectionIn(div)) return; selectChoice(div, origIdx + 1); };
     // 選択肢メモボタン
     const noteWrap = document.createElement('div');
     noteWrap.className = 'choice-note-wrap';
@@ -5230,6 +5216,78 @@ init().catch(err => {
   setInterval(()=>{ if(!document.hidden) _autoCheck(); }, 30 * 60 * 1000); // 30分ごと
 })();
 
+</script>
+<!-- ===== 用語辞典（dict.js を同じフォルダに置く） ===== -->
+<style>
+#dic-btn{position:fixed;right:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:9000;border:0;border-radius:24px;background:#2c5f7c;color:#fff;padding:11px 16px;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.3);max-width:80vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dic{position:fixed;left:0;right:0;bottom:0;max-height:70vh;z-index:9001;display:none;flex-direction:column;background:#fff;color:#2c3e50;border-radius:14px 14px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.3);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#dic.open{display:flex}
+#dic .bar{display:flex;gap:8px}
+#dic input{flex:1;min-width:0;font-size:16px;padding:8px;border:1px solid #bbc;border-radius:8px}
+#dic .bar button{border:0;border-radius:8px;padding:0 14px}
+#dic-list{overflow-y:auto;margin-top:8px}
+#dic-list div{border-top:1px solid #e3e7ec;padding:8px 2px;white-space:pre-wrap;font-size:14px}
+#dic-list small{color:#789;margin-left:8px}
+</style>
+<button id="dic-btn" type="button">📚 辞典</button>
+<div id="dic" role="dialog" aria-label="用語辞典">
+  <div class="bar"><input id="dic-q" type="search" placeholder="用語を入力"><button id="dic-x" type="button">閉じる</button></div>
+  <div id="dic-list"></div>
+</div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const btn = $('dic-btn'), box = $('dic'), q = $('dic-q'), list = $('dic-list');
+  let picked = '', loading = null, index = null;
+  // 全角半角・大文字小文字・カタカナの違いを無視する
+  const norm = s => String(s).normalize('NFKC').toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/\s+/g, '');
+  function load(){
+    // HTTPキャッシュにも保存せず、毎回ネットから取得する（タブを閉じるまではメモリ内で再利用）
+    if (!loading) loading = fetch('./dict.js', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(t => {
+        const data = JSON.parse(t.slice(t.indexOf('=') + 1).trim().replace(/;$/, ''));
+        index = data.map(e => ({ e, t: norm(e[0]), d: norm(e[1]),
+          names: e[0].split(/[（）()・／\/]/).map(norm).filter(Boolean) }));
+      })
+      .catch(err => { loading = null; throw err; });
+    return loading;
+  }
+  function add(title, note, body){
+    const d = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = title;
+    const m = document.createElement('small'); m.textContent = note;
+    d.append(b, m, document.createTextNode(body ? '\n' + body : ''));
+    list.appendChild(d);
+  }
+  function search(){
+    list.textContent = ''; list.scrollTop = 0;
+    const k = norm(q.value);
+    if (!k || !index) return;
+    const score = x => x.t === k || x.names.includes(k) ? 4 : x.t.startsWith(k) ? 3 : x.t.includes(k) ? 2 : x.d.includes(k) ? 1 : 0;
+    const hits = index.map(x => [score(x), x]).filter(h => h[0]).sort((a, b) => b[0] - a[0]);
+    if (!hits.length) add('見つかりませんでした', '', '短い言葉に区切って調べてください。');
+    hits.slice(0, 20).forEach(h => add(h[1].e[0], h[1].e[2], h[1].e[1]));
+    if (hits.length > 20) add('ほか ' + (hits.length - 20) + ' 件', '', '言葉を足すと絞り込めます。');
+  }
+  function reset(){ picked = ''; btn.textContent = '📚 辞典'; }
+  document.addEventListener('selectionchange', () => {
+    const sel = window.getSelection();
+    const text = sel ? sel.toString().trim() : '';
+    if (sel && sel.anchorNode && box.contains(sel.anchorNode)) return;
+    if (!text || text.length > 30) return reset();
+    picked = text;
+    btn.textContent = '🔍「' + (text.length > 10 ? text.slice(0, 10) + '…' : text) + '」を調べる';
+  });
+  btn.addEventListener('pointerdown', e => e.preventDefault()); // 選択を保つ
+  btn.addEventListener('click', () => {
+    q.value = picked; box.classList.add('open'); list.textContent = '読み込み中…';
+    load().then(search, () => { list.textContent = '辞典を読み込めません。インターネット接続を確認してください。'; });
+  });
+  q.addEventListener('input', search);
+  $('dic-x').addEventListener('click', () => { box.classList.remove('open'); window.getSelection().removeAllRanges(); reset(); });
+})();
 </script>
 </body>
 </html>
